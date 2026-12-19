@@ -1,0 +1,938 @@
+/* ==========================================
+   COLEGIO DE MÚSICA RAV
+   WEBSITE + MOBILE APP STYLES
+========================================== */
+
+/* COLORS */
+
+:root {
+  --ink: #073543;
+  --teal: #007b89;
+  --cyan: #17a9bd;
+  --mint: #79d0c5;
+  --gold: #a99a61;
+  --pale: #eaf8fa;
+}
+
+/* GENERAL */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  background: #e8f7fa;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #18a8ba;
+  outline-offset: 3px;
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 13px;
+  border: 0;
+  background: linear-gradient(110deg, #006f80, #08a8a7);
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.btn.outline {
+  background: white;
+  border: 1px solid var(--teal);
+  color: var(--ink);
+}
+
+/* ==========================================
+   WEBSITE
+========================================== */
+
+.site {
+  max-width: 1050px;
+  margin: 20px auto;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px #0a536225;
+}
+
+/* HEADER */
+
+.site-header {
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.brand img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.brand strong {
+  display: block;
+  font-size: 30px;
+  line-height: 1;
+}
+
+/* NAVIGATION */
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nav a:hover {
+  color: var(--teal);
+}
+
+.nav .btn {
+  font-size: 11px;
+  padding: 10px 13px;
+}
+
+.menu {
+  display: none;
+}
+
+/* HERO SECTION */
+
+.site-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  height: 330px;
+  background: linear-gradient(
+    90deg,
+    #ffffff,
+    #d6f2f5
+  );
+}
+
+.hero-copy {
+  padding: 35px 0 50px 11%;
+  z-index: 1;
+}
+
+.hero-copy h1 {
+  font-size: clamp(35px, 3.5vw, 52px);
+  line-height: 1.03;
+  letter-spacing: -1.5px;
+  margin: 0 0 14px;
+}
+
+.hero-copy p {
+  font-size: 16px;
+  line-height: 1.4;
+  max-width: 340px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+}
+
+.hero-actions .btn {
+  font-size: 11px;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 22%
+  );
+}
+
+/* TURQUOISE WAVES */
+
+.wave-svg {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 75px;
+  pointer-events: none;
+}
+
+/* FEATURES */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #eaf7f9;
+  padding: 24px 5%;
+  gap: 15px;
+}
+
+.feature {
+  display: flex;
+  gap: 10px;
+}
+
+.feature-icon {
+  font-size: 26px;
+  color: var(--teal);
+}
+
+.feature strong {
+  font-size: 12px;
+}
+
+.feature p {
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 6px 0 0;
+}
+
+/* MUSIC PROGRAMS */
+
+.program-section {
+  padding: 28px 5% 35px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 25px;
+  margin: 0 0 25px;
+}
+
+.section-title::before,
+.section-title::after {
+  content: "━━";
+  color: #9bd5d8;
+  font-size: 14px;
+  vertical-align: middle;
+  margin: 0 14px;
+}
+
+.programs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.program {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 13px #003b4b23;
+}
+
+.program img {
+  display: block;
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+
+.program-label {
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.program-label span {
+  color: var(--teal);
+}
+
+.center {
+  text-align: center;
+  margin-top: 22px;
+}
+
+/* ADMISSIONS */
+
+.admission {
+  min-height: 190px;
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    #006b7c,
+    #0da0ac
+  );
+  color: white;
+  overflow: hidden;
+}
+
+.admission img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 66%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 25%
+  );
+}
+
+.admission-copy {
+  position: relative;
+  z-index: 1;
+  padding: 30px 5%;
+  max-width: 460px;
+}
+
+.admission h2 {
+  font-size: 30px;
+  margin: 0 0 10px;
+}
+
+.admission p {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.admission .btn {
+  background: white;
+  color: var(--teal);
+}
+
+/* FOOTER */
+
+.site-footer {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+  gap: 20px;
+  padding: 23px 5%;
+  font-size: 11px;
+}
+
+.site-footer h4 {
+  margin: 0 0 8px;
+}
+
+.site-footer p {
+  margin: 5px 0;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 10px;
+  padding: 8px;
+  border-top: 1px solid #e4eff1;
+}
+
+/* EXTRA WEBSITE SECTIONS */
+
+.extras {
+  max-width: 1050px;
+  margin: auto;
+  padding: 30px 5% 60px;
+}
+
+.extras h2 {
+  text-align: center;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+}
+
+.panel p {
+  line-height: 1.5;
+}
+
+/* CONTACT FORM */
+
+.contact-form {
+  display: grid;
+  gap: 12px;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #b9d9dd;
+  border-radius: 9px;
+}
+
+/* ==========================================
+   MOBILE APP
+========================================== */
+
+.app-landing {
+  max-width: 1150px;
+  margin: auto;
+  padding: 32px 20px 60px;
+}
+
+/* APP BRANDING */
+
+.app-heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 35px;
+}
+
+.app-icon {
+  width: 165px;
+  height: 165px;
+  object-fit: contain;
+  border-radius: 35px;
+  background: white;
+  box-shadow: 0 12px 25px #003b4b20;
+  padding: 12px;
+}
+
+.app-heading h1 {
+  font-size: 43px;
+  margin: 0;
+  line-height: 1.05;
+}
+
+.app-heading h1 strong {
+  display: block;
+  font-size: 65px;
+}
+
+.app-heading p {
+  font-size: 22px;
+  margin: 10px 0;
+}
+
+.app-tag {
+  border-left: 3px solid var(--teal);
+  padding-left: 15px;
+  font-size: 19px;
+  margin-top: 24px;
+}
+
+/* PHONE MOCKUPS */
+
+.phones {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.phone {
+  width: 280px;
+  height: 555px;
+  border: 7px solid #071b22;
+  border-radius: 37px;
+  background: white;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 13px 25px #003b4b35;
+}
+
+.phone.main {
+  width: 300px;
+  height: 585px;
+}
+
+/* STATUS BAR */
+
+.status {
+  height: 29px;
+  padding: 7px 17px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.island {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #06151b;
+  width: 82px;
+  height: 20px;
+  border-radius: 18px;
+}
+
+/* PHONE SCREEN */
+
+.phone-body {
+  position: absolute;
+  inset: 29px 0 0;
+  background: linear-gradient(
+    145deg,
+    #ffffff 50%,
+    #e5f8fa
+  );
+}
+
+/* SPLASH SCREEN */
+
+.splash {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 60px;
+}
+
+.splash img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.splash h2 {
+  text-align: center;
+  font-size: 18px;
+  margin: 15px 0;
+}
+
+.splash strong {
+  display: block;
+  font-size: 35px;
+}
+
+/* APP WAVES */
+
+.phone-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  pointer-events: none;
+}
+
+/* INTERACTIVE APP SCREENS */
+
+.app-view {
+  position: absolute;
+  inset: 0 0 52px;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.app-view[hidden] {
+  display: none;
+}
+
+.app-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 30px;
+}
+
+.app-top h2 {
+  font-size: 19px;
+  margin: 0;
+}
+
+.app-top button {
+  border: 0;
+  background: transparent;
+  color: var(--teal);
+  font-size: 23px;
+}
+
+/* STUDENT GREETING */
+
+.greeting {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.avatar {
+  background: #d4f1ed;
+  border-radius: 50%;
+  padding: 6px;
+}
+
+/* DASHBOARD PIANO IMAGE */
+
+.app-piano {
+  width: 100%;
+  height: 105px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+/* DASHBOARD TILES */
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.tile {
+  height: 77px;
+  border: 1px solid #e3eef0;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px #003b4b13;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.tile span {
+  display: block;
+  font-size: 26px;
+  color: var(--teal);
+  margin-bottom: 4px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  background: #fffffff2;
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid #e2eef0;
+}
+
+.bottom-nav button {
+  border: 0;
+  background: transparent;
+  font-size: 10px;
+  color: #6c8b93;
+}
+
+.bottom-nav button.active {
+  color: var(--teal);
+  font-weight: bold;
+}
+
+.bottom-nav span {
+  display: block;
+  font-size: 19px;
+}
+
+/* CLASS CARDS */
+
+.class-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid #e4eef0;
+  border-radius: 12px;
+  padding: 8px;
+  margin: 12px 0;
+  box-shadow: 0 3px 9px #003b4b13;
+}
+
+.class-card img {
+  width: 55px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.class-card strong {
+  display: block;
+  font-size: 12px;
+}
+
+.class-card small {
+  font-size: 10px;
+}
+
+.class-card .chev {
+  margin-left: auto;
+  color: var(--teal);
+}
+
+/* PROFILE INPUT */
+
+.app-field {
+  padding: 11px;
+  border: 1px solid #bddbdd;
+  border-radius: 9px;
+  width: 100%;
+  margin: 10px 0;
+}
+
+/* APP BENEFITS */
+
+.benefits {
+  margin: 40px auto 0;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #ffffffaa;
+  border-radius: 25px;
+  padding: 25px;
+}
+
+.benefit {
+  text-align: center;
+  border-right: 1px solid #bddde2;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.benefit:last-child {
+  border: 0;
+}
+
+.benefit span {
+  display: block;
+  color: var(--teal);
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+/* TABLETS */
+
+@media (max-width: 950px) {
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 90px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 18px;
+    flex-direction: column;
+    z-index: 5;
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .menu {
+    display: block;
+    border: 0;
+    background: var(--teal);
+    color: white;
+    padding: 10px;
+    border-radius: 9px;
+  }
+
+  .site {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* SMALL TABLETS AND PHONES */
+
+@media (max-width: 650px) {
+
+  .site-hero {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .hero-copy {
+    padding: 45px 7%;
+  }
+
+  .hero-photo {
+    height: 240px;
+    mask-image: none;
+  }
+
+  .features,
+  .programs,
+  .site-footer,
+  .info-grid,
+  .benefits {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .program-section {
+    padding: 35px 5%;
+  }
+
+  .admission img {
+    width: 100%;
+    opacity: .45;
+  }
+
+  .app-heading {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .app-tag {
+    text-align: left;
+  }
+
+  .benefit:nth-child(2) {
+    border: 0;
+  }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 420px) {
+
+  .features,
+  .programs,
+  .site-footer,
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 23px;
+  }
+
+  .section-title::before,
+  .section-title::after {
+    content: "━";
+  }
+
+  .app-heading h1 {
+    font-size: 32px;
+  }
+
+  .app-heading h1 strong {
+    font-size: 49px;
+  }
+
+  /* ======================================
+   RAV PHOTOGRAPH IMPROVEMENTS
+====================================== */
+
+/* Original RAV logo */
+
+.brand img {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* Music classroom */
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Program photographs */
+
+.program img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Admissions photograph */
+
+.admission img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* App logo */
+
+.app-icon {
+  object-fit: contain;
+}
+
+/* App piano photograph */
+
+.app-piano {
+  width: 100%;
+  height: 105px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* App class photographs */
+
+.class-card img {
+  width: 55px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+}

@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAV Música Live</title>
+
+<style>
+:root {
+  --ink: #073543;
+  --teal: #007b89;
+  --aqua: #39b8c8;
+  --gold: #a99a61;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 15px Arial, sans-serif;
+  color: var(--ink);
+  background: #e8f7fa;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 11px;
+  padding: 11px 16px;
+  background: var(--teal);
+  color: white;
+  font-weight: bold;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--aqua);
+  outline-offset: 2px;
+}
+
+.secondary {
+  background: white;
+  color: var(--teal);
+  border: 1px solid #8bbec5;
+}
+
+.danger {
+  background: #bd344a;
+}
+
+.shell {
+  max-width: 1180px;
+  margin: 20px auto;
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px #0a536225;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.brand strong {
+  display: block;
+  font-size: 26px;
+}
+
+.brand small {
+  color: var(--teal);
+}
+
+.top a {
+  color: var(--teal);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.content {
+  padding: 20px 24px;
+  background: linear-gradient(#eaf8fa, #f7fcfd);
+}
+
+.call-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+
+.video-box {
+  position: relative;
+  min-height: 300px;
+  background: #0a2630;
+  border-radius: 17px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.video-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+}
+
+.video-box .label {
+  position: absolute;
+  bottom: 13px;
+  left: 13px;
+  background: #001e29bb;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+.placeholder {
+  opacity: .65;
+  text-align: center;
+  padding: 25px;
+}
+
+.placeholder b {
+  display: block;
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #d7e9ed;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+.card p {
+  line-height: 1.5;
+}
+
+.card textarea {
+  width: 100%;
+  height: 100px;
+  border: 1px solid #bad5d9;
+  border-radius: 9px;
+  padding: 10px;
+  font: 12px monospace;
+  resize: vertical;
+}
+
+.card input[type="number"] {
+  padding: 10px;
+  border: 1px solid #bad5d9;
+  border-radius: 9px;
+  width: 100px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+
+.hint {
+  font-size: 12px;
+  color: #53747c;
+}
+
+.status {
+  padding: 10px;
+  background: #e4f5f6;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 750px) {
+  .call-grid,
+  .tools {
+    grid-template-columns: 1fr;
+  }
+
+  .video-box {
+    min-height: 230px;
+  }
+
+  .shell {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .content {
+    padding: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="shell">
+
+  <header class="top">
+    <div class="brand">
+      <img src="assets/logo.png" alt="RAV">
+
+      <div>
+        <small>Colegio de Música RAV</small>
+        <strong>RAV Música Live</strong>
+      </div>
+    </div>
+
+    <a href="app.html">← Volver al campus</a>
+  </header>
+
+  <div class="content">
+
+    <div class="status" id="status" role="status">
+      Listo para iniciar una clase de música.
+    </div>
+
+    <!-- VIDEO CLASSROOM -->
+
+    <section class="call-grid">
+
+      <div class="video-box">
+        <div class="placeholder" id="remotePlaceholder">
+          <b>♫</b>
+          Esperando al otro participante
+        </div>
+
+        <video id="remoteVideo" autoplay playsinline></video>
+
+        <span class="label">
+          Profesor / estudiante remoto
+        </span>
+      </div>
+
+      <div class="video-box">
+        <div class="placeholder" id="localPlaceholder">
+          <b>◉</b>
+          Tu cámara está apagada
+        </div>
+
+        <video
+          id="localVideo"
+          autoplay
+          playsinline
+          muted
+        ></video>
+
+        <span class="label">Tú</span>
+      </div>
+
+    </section>
+
+    <!-- CALL CONTROLS -->
+
+    <div class="controls">
+
+      <button id="start">
+        🎥 Activar cámara y micrófono
+      </button>
+
+      <button class="secondary" id="mic" disabled>
+        🎙 Silenciar
+      </button>
+
+      <button class="secondary" id="camera" disabled>
+        📷 Apagar cámara
+      </button>
+
+      <button class="secondary" id="share" disabled>
+        ▣ Compartir pantalla
+      </button>
+
+      <button class="danger" id="end">
+        ☎ Finalizar
+      </button>
+
+    </div>
+
+    <div class="tools">
+
+      <!-- CONNECTION -->
+
+      <section class="card">
+
+        <h2>🔗 Conectar la clase</h2>
+
+        <p class="hint">
+          Ambas personas deben abrir esta página.
+          Una crea una invitación y la otra responde.
+          Intercambiad los códigos por un canal privado.
+        </p>
+
+        <div class="row">
+          <button id="offer" disabled>
+            1. Crear invitación
+          </button>
+
+          <button id="answer" disabled>
+            2. Responder invitación
+          </button>
+        </div>
+
+        <label for="incoming">Código recibido</label>
+
+        <textarea
+          id="incoming"
+          placeholder="Pega aquí el código recibido"
+        ></textarea>
+
+        <div class="row">
+          <button id="complete" disabled>
+            3. Conectar con respuesta
+          </button>
+
+          <button class="secondary" id="copy">
+            Copiar mi código
+          </button>
+        </div>
+
+        <label for="outgoing">
+          Mi código para compartir
+        </label>
+
+        <textarea
+          id="outgoing"
+          readonly
+          placeholder="Aquí aparecerá tu código"
+        ></textarea>
+
+        <p class="hint">
+          Esta versión utiliza códigos manuales.
+          Algunas redes requieren un servidor TURN.
+        </p>
+
+      </section>
+
+      <!-- MUSIC TOOLS -->
+
+      <section class="card">
+
+        <h2>🎼 Herramientas musicales</h2>
+
+        <label>
+          <input type="checkbox" id="musicMode" checked>
+          Modo instrumento
+        </label>
+
+        <p class="hint">
+          Reduce el procesamiento automático del micrófono.
+          Actívalo antes de abrir el micrófono.
+          Se recomienda utilizar auriculares.
+        </p>
+
+        <h3>Metrónomo</h3>
+
+        <div class="row">
+
+          <label for="bpm">Tempo (BPM)</label>
+
+          <input
+            id="bpm"
+            type="number"
+            min="30"
+            max="240"
+            value="80"
+          >
+
+          <button id="metro">▶ Iniciar</button>
+
+        </div>
+
+        <p class="hint">
+          El metrónomo suena solamente en tu dispositivo.
+        </p>
+
+        <h3>Consejos para la clase</h3>
+
+        <p class="hint">
+          Coloca la cámara para mostrar tus manos
+          y el instrumento. Comprueba el volumen
+          antes de empezar.
+        </p>
+
+      </section>
+
+    </div>
+
+  </div>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let stream = null;
+let pc = null;
+let screenStream = null;
+let metroTimer = null;
+let audioContext = null;
+
+const say = text => {
+  $("status").textContent = text;
+};
+
+const rtcConfig = {
+  iceServers: [
+    {
+      urls: "stun:stun.l.google.com:19302"
+    }
+  ]
+};
+
+/* CAMERA AND MICROPHONE */
+
+async function startMedia() {
+  try {
+    if (stream) return;
+
+    const music = $("musicMode").checked;
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation: !music,
+        noiseSuppression: !music,
+        autoGainControl: !music
+      },
+      video: true
+    });
+
+    $("localVideo").srcObject = stream;
+    $("localPlaceholder").style.display = "none";
+
+    ["mic", "camera", "share", "offer", "answer"]
+      .forEach(id => {
+        $(id).disabled = false;
+      });
+
+    say("Cámara y micrófono listos.");
+
+  } catch (error) {
+    say(
+      "No se pudo abrir cámara o micrófono: " +
+      error.message +
+      ". Comprueba los permisos y utiliza HTTPS o localhost."
+    );
+  }
+}
+
+/* CREATE WEBRTC CONNECTION */
+
+function createPeer() {
+  if (pc) pc.close();
+
+  pc = new RTCPeerConnection(rtcConfig);
+
+  stream.getTracks().forEach(track => {
+    pc.addTrack(track, stream);
+  });
+
+  pc.ontrack = event => {
+    $("remoteVideo").srcObject = event.streams[0];
+    $("remotePlaceholder").style.display = "none";
+  };
+
+  pc.onconnectionstatechange = () => {
+    say("Conexión: " + pc.connectionState);
+  };
+
+  pc.oniceconnectionstatechange = () => {
+    if (pc.iceConnectionState === "failed") {
+      say(
+        "No se pudo establecer la conexión. " +
+        "Es posible que se necesite un servidor TURN."
+      );
+    }
+  };
+
+  return pc;
+}
+
+/* WAIT FOR ICE CANDIDATES */
+
+function waitIce(peer) {
+  return new Promise(resolve => {
+
+    if (peer.iceGatheringState === "complete") {
+      resolve();
+      return;
+    }
+
+    const timeout = setTimeout(() => {
+      peer.removeEventListener(
+        "icegatheringstatechange",
+        check
+      );
+      resolve();
+    }, 12000);
+
+    function check() {
+      if (peer.iceGatheringState === "complete") {
+        clearTimeout(timeout);
+
+        peer.removeEventListener(
+          "icegatheringstatechange",
+          check
+        );
+
+        resolve();
+      }
+    }
+
+    peer.addEventListener(
+      "icegatheringstatechange",
+      check
+    );
+
+  });
+}
+
+/* READ CONNECTION CODE */
+
+function parseCode() {
+  const code = JSON.parse($("incoming").value.trim());
+
+  if (
+    !["offer", "answer"].includes(code.type) ||
+    typeof code.sdp !== "string"
+  ) {
+    throw new Error("Código inválido");
+  }
+
+  return code;
+}
+
+/* START MEDIA */
+
+$("start").onclick = startMedia;
+
+/* CREATE INVITATION */
+
+$("offer").onclick = async () => {
+  try {
+    createPeer();
+
+    await pc.setLocalDescription(
+      await pc.createOffer()
+    );
+
+    await waitIce(pc);
+
+    $("outgoing").value = JSON.stringify(
+      pc.localDescription
+    );
+
+    $("complete").disabled = false;
+
+    say(
+      "Envía la invitación a la otra persona. " +
+      "Después pega su respuesta."
+    );
+
+  } catch (error) {
+    say("Error: " + error.message);
+  }
+};
+
+/* RESPOND TO INVITATION */
+
+$("answer").onclick = async () => {
+  try {
+    const description = parseCode();
+
+    if (description.type !== "offer") {
+      throw new Error("Necesitas una invitación");
+    }
+
+    createPeer();
+
+    await pc.setRemoteDescription(description);
+
+    await pc.setLocalDescription(
+      await pc.createAnswer()
+    );
+
+    await waitIce(pc);
+
+    $("outgoing").value = JSON.stringify(
+      pc.localDescription
+    );
+
+    say(
+      "Envía tu respuesta a quien creó la invitación."
+    );
+
+  } catch (error) {
+    say("Error: " + error.message);
+  }
+};
+
+/* COMPLETE CONNECTION */
+
+$("complete").onclick = async () => {
+  try {
+    const description = parseCode();
+
+    if (description.type !== "answer") {
+      throw new Error("Necesitas una respuesta");
+    }
+
+    await pc.setRemoteDescription(description);
+
+    say("Respuesta aplicada. Conectando...");
+
+  } catch (error) {
+    say("Error: " + error.message);
+  }
+};
+
+/* COPY CONNECTION CODE */
+
+$("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(
+      $("outgoing").value
+    );
+
+    say("Código copiado.");
+
+  } catch {
+    say("Selecciona y copia el código manualmente.");
+  }
+};
+
+/* MICROPHONE CONTROL */
+
+$("mic").onclick = () => {
+  const track = stream?.getAudioTracks()[0];
+
+  if (!track) return;
+
+  track.enabled = !track.enabled;
+
+  $("mic").textContent = track.enabled
+    ? "🎙 Silenciar"
+    : "🎙 Activar micrófono";
+};
+
+/* CAMERA CONTROL */
+
+$("camera").onclick = () => {
+  const track = stream?.getVideoTracks()[0];
+
+  if (!track) return;
+
+  track.enabled = !track.enabled;
+
+  $("camera").textContent = track.enabled
+    ? "📷 Apagar cámara"
+    : "📷 Activar cámara";
+};
+
+/* SCREEN SHARING */
+
+$("share").onclick = async () => {
+  try {
+    if (!pc) {
+      say("Conecta la clase antes de compartir pantalla.");
+      return;
+    }
+
+    screenStream =
+      await navigator.mediaDevices.getDisplayMedia({
+        video: true
+      });
+
+    const track = screenStream.getVideoTracks()[0];
+
+    const sender = pc.getSenders().find(
+      sender => sender.track?.kind === "video"
+    );
+
+    await sender.replaceTrack(track);
+
+    track.onended = () => {
+      sender.replaceTrack(
+        stream.getVideoTracks()[0]
+      );
+    };
+
+    say("Compartiendo pantalla.");
+
+  } catch (error) {
+    say(
+      "No se pudo compartir pantalla: " +
+      error.message
+    );
+  }
+};
+
+/* METRONOME */
+
+function stopMetro() {
+  if (metroTimer) {
+    clearInterval(metroTimer);
+    metroTimer = null;
+  }
+
+  $("metro").textContent = "▶ Iniciar";
+}
+
+function metronomeClick() {
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.frequency.value = 900;
+
+  gain.gain.setValueAtTime(
+    0.08,
+    audioContext.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    audioContext.currentTime + 0.06
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.065);
+}
+
+$("metro").onclick = async () => {
+
+  if (metroTimer) {
+    stopMetro();
+    return;
+  }
+
+  const bpm = Number($("bpm").value);
+
+  if (
+    !Number.isFinite(bpm) ||
+    bpm < 30 ||
+    bpm > 240
+  ) {
+    say("Introduce un tempo entre 30 y 240 BPM.");
+    return;
+  }
+
+  audioContext ??= new AudioContext();
+
+  await audioContext.resume();
+
+  metronomeClick();
+
+  metroTimer = setInterval(
+    metronomeClick,
+    60000 / bpm
+  );
+
+  $("metro").textContent = "■ Detener";
+};
+
+/* END CLASS */
+
+$("end").onclick = () => {
+
+  stopMetro();
+
+  screenStream?.getTracks().forEach(
+    track => track.stop()
+  );
+
+  screenStream = null;
+
+  pc?.close();
+  pc = null;
+
+  stream?.getTracks().forEach(
+    track => track.stop()
+  );
+
+  stream = null;
+
+  $("localVideo").srcObject = null;
+  $("remoteVideo").srcObject = null;
+
+  $("localPlaceholder").style.display = "block";
+  $("remotePlaceholder").style.display = "block";
+
+  [
+    "mic",
+    "camera",
+    "share",
+    "offer",
+    "answer",
+    "complete"
+  ].forEach(id => {
+    $(id).disabled = true;
+  });
+
+  $("outgoing").value = "";
+  $("incoming").value = "";
+
+  say("Clase finalizada.");
+};
+
+</script>
+</body>
+</html>
